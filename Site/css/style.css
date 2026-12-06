@@ -34,6 +34,8 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) + 16px);
   scrollbar-color: #2a2a2a var(--bg);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -282,15 +284,15 @@ h1 em {
   border: 1px solid rgba(242, 118, 31, 0.5);
   border-radius: 50%;
   background: radial-gradient(circle at 30% 20%, rgba(242, 118, 31, 0.24), transparent 68%);
-  color: var(--orange);
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  line-height: 1;
-  padding-top: 2px;
+  overflow: hidden;
 }
 
-.brand__mark::before {
-  content: "C";
+.brand__mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
 }
 
 .brand__text {
@@ -1118,33 +1120,49 @@ a.contact-item:hover .contact-item__value {
   white-space: nowrap;
 }
 
-/* ---------- WhatsApp flutuante ---------- */
+/* ---------- Botões flutuantes ---------- */
 
-.whatsapp-float {
+.float-actions {
   position: fixed;
   right: 24px;
   bottom: 24px;
   z-index: 90;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: opacity 0.25s ease, visibility 0.25s, transform 0.25s var(--ease);
+}
+
+.float-actions.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px) scale(0.9);
+  pointer-events: none;
+}
+
+.float-btn {
+  position: relative;
   display: grid;
   place-items: center;
   width: 56px;
   height: 56px;
   border-radius: 50%;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.float-btn svg {
+  width: 28px;
+  height: 28px;
+}
+
+.float-btn--whatsapp {
   background: linear-gradient(135deg, var(--orange-2), var(--orange-dark));
   color: #0b0b0b;
   box-shadow: 0 14px 30px -10px rgba(242, 118, 31, 0.6);
-  transition: transform 0.25s var(--ease), box-shadow 0.25s ease,
-    opacity 0.25s ease, visibility 0.25s;
 }
 
-.whatsapp-float.is-hidden {
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(10px) scale(0.85);
-  pointer-events: none;
-}
-
-.whatsapp-float::before {
+.float-btn--whatsapp::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -1153,14 +1171,22 @@ a.contact-item:hover .contact-item__value {
   animation: pulse 2.8s ease-out infinite;
 }
 
-.whatsapp-float svg {
-  width: 28px;
-  height: 28px;
-}
-
-.whatsapp-float:hover {
+.float-btn--whatsapp:hover {
   transform: translateY(-3px) scale(1.04);
   box-shadow: 0 18px 40px -10px rgba(242, 118, 31, 0.7);
+}
+
+.float-btn--map {
+  border: 1px solid rgba(242, 118, 31, 0.55);
+  background: #0d0d0d;
+  color: var(--orange);
+  box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.9);
+}
+
+.float-btn--map:hover {
+  transform: translateY(-3px) scale(1.04);
+  border-color: var(--orange);
+  box-shadow: 0 18px 34px -12px rgba(242, 118, 31, 0.35);
 }
 
 @keyframes pulse {
@@ -1392,16 +1418,27 @@ a.contact-item:hover .contact-item__value {
     padding-inline: 24px;
   }
 
-  .whatsapp-float {
+  .float-actions {
     right: 18px;
     bottom: 18px;
+    gap: 10px;
+  }
+
+  .float-btn {
     width: 52px;
     height: 52px;
   }
 
-  .whatsapp-float svg {
+  .float-btn svg {
     width: 26px;
     height: 26px;
+  }
+
+  /* Evita o zoom automático do iOS ao focar campos */
+  .field input,
+  .field select,
+  .field textarea {
+    font-size: 1rem;
   }
 }
 

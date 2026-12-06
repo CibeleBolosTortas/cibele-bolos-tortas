@@ -171,14 +171,14 @@
     });
   }
 
-  /* ---------- Esconde o WhatsApp flutuante sobre o formulário ---------- */
-  const whatsappFloat = document.querySelector(".whatsapp-float");
+  /* ---------- Esconde os botões flutuantes sobre o formulário ---------- */
+  const floatActions = document.getElementById("floatActions");
 
-  if (orderForm && whatsappFloat && "IntersectionObserver" in window) {
+  if (orderForm && floatActions && "IntersectionObserver" in window) {
     const formObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          whatsappFloat.classList.toggle("is-hidden", entry.isIntersecting);
+          floatActions.classList.toggle("is-hidden", entry.isIntersecting);
         });
       },
       { threshold: 0.15 }
