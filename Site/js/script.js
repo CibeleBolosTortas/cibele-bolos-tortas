@@ -101,12 +101,32 @@
   /* ---------- Formulário de encomenda ---------- */
   const orderForm = document.getElementById("orderForm");
   const dateInput = document.getElementById("date");
+  const addressField = document.getElementById("addressField");
+  const addressInput = document.getElementById("address");
 
   if (dateInput) {
     const today = new Date();
     const offset = today.getTimezoneOffset();
     const localToday = new Date(today.getTime() - offset * 60000);
     dateInput.min = localToday.toISOString().split("T")[0];
+  }
+
+  /* Mostra o endereço só quando a pessoa escolhe entrega */
+  const updateAddressField = () => {
+    if (!orderForm || !addressField) return;
+    const selected = orderForm.querySelector('input[name="mode"]:checked');
+    const isDelivery = selected?.value === "Entrega";
+
+    addressField.hidden = !isDelivery;
+    if (addressInput) addressInput.required = isDelivery;
+    if (!isDelivery && addressInput) addressInput.value = "";
+  };
+
+  if (orderForm) {
+    orderForm.querySelectorAll('input[name="mode"]').forEach((radio) => {
+      radio.addEventListener("change", updateAddressField);
+    });
+    updateAddressField();
   }
 
   if (orderForm) {
@@ -122,16 +142,28 @@
       const name = String(data.get("name") || "").trim();
       const product = String(data.get("product") || "").trim();
       const rawDate = String(data.get("date") || "").trim();
+      const time = String(data.get("time") || "").trim();
+      const mode = String(data.get("mode") || "").trim();
+      const address = String(data.get("address") || "").trim();
       const details = String(data.get("message") || "").trim();
 
-      let dateText = "";
+      let message = `Olá, Cibele! Meu nome é ${name}. Gostaria de encomendar: ${product}.`;
+
       if (rawDate) {
         const [year, month, day] = rawDate.split("-");
-        dateText = ` Para o dia ${day}/${month}/${year}.`;
+        message += ` Para o dia ${day}/${month}/${year}.`;
       }
 
-      let message = `Olá, Cibele! Meu nome é ${name}. Gostaria de encomendar: ${product}.`;
-      if (dateText) message += dateText;
+      if (time) {
+        message += ` Horário: ${time}.`;
+      }
+
+      if (mode === "Entrega") {
+        message += ` Prefiro entrega${address ? ` no endereço: ${address}` : ""}.`;
+      } else if (mode === "Retirada") {
+        message += " Prefiro retirar no local.";
+      }
+
       if (details) message += ` Detalhes: ${details}`;
 
       const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;

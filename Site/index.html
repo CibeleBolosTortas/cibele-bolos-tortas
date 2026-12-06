@@ -277,6 +277,36 @@
               </div>
             </div>
 
+            <div class="form-row">
+              <div class="field">
+                <span class="field__label">Como você prefere receber?</span>
+                <div class="choice" role="radiogroup" aria-label="Entrega ou retirada">
+                  <label class="choice__option">
+                    <input type="radio" name="mode" value="Retirada" required>
+                    <span class="choice__box">Retirada</span>
+                  </label>
+                  <label class="choice__option">
+                    <input type="radio" name="mode" value="Entrega" required>
+                    <span class="choice__box">Entrega</span>
+                  </label>
+                </div>
+              </div>
+              <div class="field">
+                <label for="time">Horário</label>
+                <select id="time" name="time">
+                  <option value="" selected>A combinar</option>
+                  <option value="Manhã (8h às 12h)">Manhã (8h às 12h)</option>
+                  <option value="Tarde (12h às 18h)">Tarde (12h às 18h)</option>
+                  <option value="Noite (18h às 20h)">Noite (18h às 20h)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field" id="addressField" hidden>
+              <label for="address">Endereço para entrega</label>
+              <input type="text" id="address" name="address" placeholder="Rua, número, bairro e ponto de referência" autocomplete="street-address">
+            </div>
+
             <div class="field">
               <label for="message">Conte os detalhes</label>
               <textarea id="message" name="message" rows="4" placeholder="Sabor, tamanho, tema da festa..."></textarea>
