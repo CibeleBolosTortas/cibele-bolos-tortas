@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Painel administrativo | Cibele Bolos &amp; Tortas</title>
+  <link rel="icon" type="image/jpeg" href="../assets/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+  <header class="admin-header">
+    <a href="../index.html" class="admin-brand" aria-label="Cibele Bolos e Tortas">
+      <span class="admin-brand__mark" aria-hidden="true">C</span>
+      <span class="admin-brand__text">
+        <strong>Cibele</strong>
+        <small>Painel administrativo</small>
+      </span>
+    </a>
+
+    <div class="admin-header__actions">
+      <span class="admin-email" id="adminEmail"></span>
+      <a href="../index.html" class="btn btn--ghost btn--sm" target="_blank" rel="noopener">Ver site</a>
+      <button type="button" class="btn btn--ghost btn--sm" id="logoutBtn" hidden>Sair</button>
+    </div>
+  </header>
+
+  <main class="admin-main">
+
+    <!-- LOGIN -->
+    <section class="login-wrap" id="loginView">
+      <form class="login-card" id="loginForm" method="post" action="">
+        <span class="eyebrow">Área restrita</span>
+        <h1>Painel da Cibele</h1>
+        <p class="login-card__text">Entre com o e-mail e a senha do administrador.</p>
+
+        <div class="field">
+          <label for="loginEmail">E-mail</label>
+          <input type="email" id="loginEmail" name="email" autocomplete="username" placeholder="seu-email@exemplo.com" required>
+        </div>
+
+        <div class="field">
+          <label for="loginPassword">Senha</label>
+          <input type="password" id="loginPassword" name="password" autocomplete="current-password" placeholder="Sua senha" required>
+        </div>
+
+        <p class="form-error" id="loginError" role="alert" hidden></p>
+
+        <button type="submit" class="btn btn--primary btn--full" id="loginBtn">Entrar</button>
+
+        <p class="login-card__note">Acesso exclusivo para a administração do cardápio.</p>
+      </form>
+    </section>
+
+    <!-- PAINEL -->
+    <section id="appView" hidden>
+      <div class="admin-toolbar">
+        <div>
+          <span class="eyebrow">Cardápio</span>
+          <h1>Produtos</h1>
+          <p class="admin-toolbar__text">Cadastre, edite e publique os itens que aparecem no site.</p>
+        </div>
+        <button type="button" class="btn btn--primary" id="newProductBtn">Novo produto</button>
+      </div>
+
+      <div class="admin-message" id="adminMessage" role="status" aria-live="polite" hidden></div>
+
+      <!-- FORMULÁRIO -->
+      <section class="panel" id="productFormPanel" hidden>
+        <div class="panel__head">
+          <h2 id="formTitle">Novo produto</h2>
+          <button type="button" class="icon-btn" id="closeFormBtn" aria-label="Fechar formulário">&times;</button>
+        </div>
+
+        <form id="productForm">
+          <input type="hidden" id="productId">
+
+          <div class="field">
+            <label for="pName">Nome do produto</label>
+            <input type="text" id="pName" required placeholder="Ex.: Bolo de chocolate">
+          </div>
+
+          <div class="form-row form-row--3">
+            <div class="field">
+              <label for="pCategory">Categoria</label>
+              <select id="pCategory" required></select>
+            </div>
+            <div class="field">
+              <label for="pPrice">Preço (R$)</label>
+              <input type="text" id="pPrice" inputmode="decimal" required placeholder="0,00">
+            </div>
+            <div class="field">
+              <label for="pPromo">Promoção (R$)</label>
+              <input type="text" id="pPromo" inputmode="decimal" placeholder="Opcional">
+            </div>
+          </div>
+
+          <div class="form-row form-row--3">
+            <div class="field">
+              <label for="pPrep">Prazo de preparo (dias)</label>
+              <input type="number" id="pPrep" min="0" step="1" value="1">
+            </div>
+            <div class="field">
+              <label for="pSort">Ordem de exibição</label>
+              <input type="number" id="pSort" step="1" value="0">
+            </div>
+            <div class="field">
+              <label for="pImage">Foto do produto</label>
+              <input type="file" id="pImage" accept="image/jpeg,image/png,image/webp,image/gif">
+              <small class="field__hint">JPG, PNG, WebP ou GIF, até 5 MB.</small>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="pDescription">Descrição</label>
+            <textarea id="pDescription" rows="3" placeholder="Sabor, tamanho, ingredientes, detalhes..."></textarea>
+          </div>
+
+          <div class="image-preview" id="imagePreview" hidden>
+            <img id="imagePreviewImg" alt="Prévia da foto do produto">
+            <button type="button" class="btn-link" id="removeImageBtn">Remover foto</button>
+          </div>
+
+          <div class="checks">
+            <label class="check"><input type="checkbox" id="pActive" checked> Publicado no site</label>
+            <label class="check"><input type="checkbox" id="pAvailable" checked> Disponível para encomenda</label>
+            <label class="check"><input type="checkbox" id="pFeatured"> Destaque</label>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn--ghost" id="cancelFormBtn">Cancelar</button>
+            <button type="submit" class="btn btn--primary" id="saveProductBtn">Salvar produto</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- LISTA -->
+      <section class="panel">
+        <div class="panel__head">
+          <h2>Produtos cadastrados</h2>
+          <span class="muted" id="productCount"></span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="product-table">
+            <thead>
+              <tr>
+                <th>Foto</th>
+                <th>Produto</th>
+                <th>Categoria</th>
+                <th>Preço</th>
+                <th>Status</th>
+                <th class="th-actions">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="productRows"></tbody>
+          </table>
+        </div>
+
+        <p class="empty" id="emptyProducts" hidden>
+          Nenhum produto cadastrado ainda. Clique em <strong>Novo produto</strong> para começar.
+        </p>
+
+        <p class="loading" id="loadingProducts" hidden>Carregando produtos...</p>
+      </section>
+    </section>
+
+  </main>
+
+  <script src="supabase-lite.js"></script>
+  <script src="supabase-config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
