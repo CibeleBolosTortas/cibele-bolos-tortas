@@ -1176,19 +1176,6 @@ a.contact-item:hover .contact-item__value {
   box-shadow: 0 18px 40px -10px rgba(242, 118, 31, 0.7);
 }
 
-.float-btn--map {
-  border: 1px solid rgba(242, 118, 31, 0.55);
-  background: #0d0d0d;
-  color: var(--orange);
-  box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.9);
-}
-
-.float-btn--map:hover {
-  transform: translateY(-3px) scale(1.04);
-  border-color: var(--orange);
-  box-shadow: 0 18px 34px -12px rgba(242, 118, 31, 0.35);
-}
-
 @keyframes pulse {
   0% {
     transform: scale(1);
